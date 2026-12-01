@@ -14,9 +14,19 @@
       "group": "build"
     },
     {
+      "label": "Wait for Database",
+      "type": "shell",
+      "command": "docker compose exec -T db pg_isready -U appuser -d appdb && echo 'Database is ready'",
+      "dependsOn": ["Start Docker Stack"],
+      "dependsOrder": "sequence",
+      "group": "build"
+    },
+    {
       "label": "Seed Database",
       "type": "shell",
       "command": "docker compose exec backend python seed.py",
+      "dependsOn": ["Wait for Database"],
+      "dependsOrder": "sequence",
       "group": "build"
     },
     {
@@ -24,6 +34,7 @@
       "dependsOn": [
         "Build Backend Docker Container",
         "Start Docker Stack",
+        "Wait for Database",
         "Seed Database"
       ],
       "dependsOrder": "sequence",

@@ -4,7 +4,6 @@ from models import Sensor, Measurement
 import random
 import datetime
 
-Base.metadata.create_all(bind=engine)
 db: Session = SessionLocal()
 
 db.query(Measurement).delete()
