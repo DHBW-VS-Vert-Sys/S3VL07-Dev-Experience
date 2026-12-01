@@ -1,5 +1,2 @@
-backend/.env
-.vscode/
 .devcontainer/.cache
-.env
 .venv

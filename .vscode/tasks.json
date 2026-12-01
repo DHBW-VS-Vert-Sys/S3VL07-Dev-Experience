@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build Backend Docker Container",
+      "type": "shell",
+      "command": "docker compose build backend",
+      "group": "build"
+    },
+    {
+      "label": "Start Docker Stack",
+      "type": "shell",
+      "command": "docker compose up -d",
+      "group": "build"
+    },
+    {
+      "label": "Seed Database",
+      "type": "shell",
+      "command": "docker compose exec backend python seed.py",
+      "group": "build"
+    },
+    {
+      "label": "Full Backend Setup",
+      "dependsOn": [
+        "Build Backend Docker Container",
+        "Start Docker Stack",
+        "Seed Database"
+      ],
+      "dependsOrder": "sequence",
+      "group": "build"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Spin Up Full Backend Environment",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/noop.py",
+      "preLaunchTask": "Full Backend Setup"
+    }
+  ]
+}
