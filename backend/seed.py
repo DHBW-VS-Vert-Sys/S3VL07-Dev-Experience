@@ -36,7 +36,7 @@ for sensor in sensors:
                 random.uniform(400, 800) if "CO2" in sensor.name else \
                 random.uniform(980, 1030)
 
-        timestamp = datetime.datetime.utcnow() - datetime.timedelta(minutes=5 * i)
+        timestamp = datetime.datetime(datetime.UTC) - datetime.timedelta(minutes=5 * i)
 
         m = Measurement(
             sensor_id=sensor.id,
